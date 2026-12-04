@@ -20,15 +20,14 @@ class AnalyticsManager(context: Context) {
     }
 
     @Composable
-    fun logScreenView(screenName: String) {
-        DisposableEffect(Unit) {
-            onDispose {
-                val params = Bundle().apply {
-                    putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
-                    putString(FirebaseAnalytics.Param.SCREEN_CLASS, screenName)
-                }
-                logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, params)
+    fun LogScreenView(screenName: String) {
+        DisposableEffect(screenName) {
+            val params = Bundle().apply {
+                putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
+                putString(FirebaseAnalytics.Param.SCREEN_CLASS, screenName)
             }
+            logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, params)
+            onDispose { }
         }
     }
 
